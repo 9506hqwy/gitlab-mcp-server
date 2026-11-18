@@ -49,6 +49,9 @@ curl -fsSL -o - "https://github.com/evilmartians/lefthook/releases/download/${LE
     gzip -c -d > ~/.local/bin/lefthook
 chmod +x ~/.local/bin/lefthook
 
+# Install task
+sh -c "$(curl -fsSL https://taskfile.dev/install.sh)" -- -d -b ~/.local/bin
+
 # Install yq
 YQ_URL="https://api.github.com/repos/mikefarah/yq/releases?per_page=1"
 YQ_VERSION=$(curl -fsSL -H "${GITHUB_HEADER_ACCEPT}" -H "${GITHUB_HEADER_VERSION}" "${YQ_URL}" | jq -r '.[0].tag_name')
@@ -57,10 +60,10 @@ curl -fsSL -o - "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}
 chmod +x ~/.local/bin/yq
 
 # Install mcpcurl
-mkdir -p ~/.local/bin
-pushd /tmp
-    git clone --depth 1 https://github.com/github/github-mcp-server.git
-    cd github-mcp-server
-
-    go build -o ~/.local/bin/mcpcurl cmd/mcpcurl/main.go
-popd
+#mkdir -p ~/.local/bin
+#pushd /tmp
+#    git clone --depth 1 https://github.com/github/github-mcp-server.git
+#    cd github-mcp-server
+#
+#    go build -o ~/.local/bin/mcpcurl cmd/mcpcurl/main.go
+#popd
